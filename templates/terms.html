@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold text-center mb-10">Terms and Conditions</h1>
+    
+    <div class="prose prose-slate max-w-none">
+        <p class="text-sm text-gray-500 mb-8">Last Updated: {% now "F j, Y" %}</p>
+
+        <h2 class="text-xl font-semibold mt-8 mb-4">1. Introduction</h2>
+        <p>Welcome to {% get_setting 'APPLICATION_NAME ' %} ("we," "our," or "us") a product of Plexcorp (Pty) Ltd (Reg No: 2023/535535/07). These Terms and Conditions ("Terms") govern your access to and use of the {% get_setting 'APPLICATION_NAME ' %} website, services, and applications (collectively, the "Service"). By accessing or using the Service, you agree to be bound by these Terms. If you do not agree to these Terms, you may not access or use the Service.</p>
+
+        <h2 class="text-xl font-semibold mt-8 mb-4">2. Description of Service</h2>
+        <p>{% get_setting 'APPLICATION_NAME ' %} provides data and analytics related to search trends, keywords, and other search-related information primarily sourced from Google and other search engines ("Data"). Our Service allows users to access and analyze this Data for various purposes, including but not limited to content creation, SEO optimization, and market research.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">3. Account Registration</h2>
+        <p>To access certain features of the Service, you must register for an account. You agree to provide accurate, current, and complete information during the registration process and to update such information to keep it accurate, current, and complete. While we take all the neccessary steps to protect your account including storing your passwords in an encrypted format, you are responsible for safeguarding your password and for all activities that occur under your account. You agree to notify us immediately of any unauthorized use of your account.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">4. Subscription and Payment</h2>
+        <p>4.1. <strong>Subscription Options:</strong> We offer various subscription plans, including a monthly subscription and a yearly plan. Details of each plan are available on our website.</p>
+        
+        <p>4.2. <strong>Free Trial:</strong> We may offer a free trial period for new users. At the end of the trial period, you will be charged according to the plan you selected unless you cancel your subscription before the trial ends.</p>
+        
+        <p>4.3. <strong>Fees and Payment:</strong> By subscribing to the Service, you agree to pay all fees associated with your subscription plan. All payments are processed securely through our payment processors. Fees are non-refundable, except as expressly provided in these Terms.</p>
+        
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">5. Use of the Service</h2>
+        <p>5.1. <strong>License:</strong> Subject to these Terms, we grant you a limited, non-exclusive, non-transferable, and revocable license to use the Service for your personal or internal business purposes.</p>
+        
+        <p>5.2. <strong>Restrictions:</strong> You agree not to:</p>
+        <ul class="list-disc pl-6 mb-4">
+            <li>Use the Service in any way that violates any applicable law or regulation</li>
+            <li>Use the Service to infringe upon the rights of others</li>
+            <li>Attempt to gain unauthorized access to any portion of the Service</li>
+            <li>Use automated means, including scraping, to access the Service</li>
+            <li>Resell, redistribute, or make available the Data to third parties</li>
+            <li>Use the Service to develop a competing product or service</li>
+            <li>Reverse engineer or decompile any aspect of the Service</li>
+        </ul>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">6. Data and Privacy</h2>
+        <p>6.1. <strong>Data Sources:</strong> The data provided through our Service is primarily derived from Google and other search engines. We make no representations or warranties about the accuracy, completeness, or timeliness of the Data.</p>
+        
+        <p>6.2. <strong>Privacy:</strong> Our collection and use of personal information is governed by our Privacy Policy, which is incorporated into these Terms by reference.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">7. Intellectual Property</h2>
+        <p>7.1. <strong>Our Intellectual Property:</strong> The Service, including all content, features, and functionality, is owned by {% get_setting 'APPLICATION_NAME ' %} and is protected by copyright, trademark, and other intellectual property laws. You may not reproduce, distribute, modify, create derivative works of, publicly display, or exploit any part of the Service without our prior written consent.</p>
+        
+        <p>7.2. <strong>Data Usage:</strong> You may use the Data provided through the Service for your personal or internal business purposes. You may not resell, redistribute, or make the Data available to third parties without our prior written consent.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">8. Disclaimers</h2>
+        <p>8.1. THE SERVICE AND ALL DATA ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT ANY WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.</p>
+        
+        <p>8.2. We do not warrant that the Service will be uninterrupted, error-free, or secure, or that any defects will be corrected.</p>
+        
+        <p>8.3. We do not guarantee the accuracy, completeness, or timeliness of the Data provided through the Service.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">9. Limitation of Liability</h2>
+        <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL {% get_setting 'APPLICATION_NAME' %}, ITS AFFILIATES, OR THEIR RESPECTIVE OFFICERS, DIRECTORS, EMPLOYEES, OR AGENTS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS, DATA, USE, OR GOODWILL, ARISING OUT OF OR IN CONNECTION WITH THESE TERMS OR YOUR USE OF THE SERVICE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">10. Indemnification</h2>
+        <p>You agree to indemnify, defend, and hold harmless {% get_setting 'APPLICATION_NAME' %}, its affiliates, and their respective officers, directors, employees, and agents from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising out of or relating to your violation of these Terms or your use of the Service.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">11. Termination</h2>
+        <p>11.1. We may terminate or suspend your account and access to the Service immediately, without prior notice or liability, for any reason, including without limitation if you breach these Terms.</p>
+        
+        <p>11.2. Upon termination, your right to use the Service will immediately cease. All provisions of these Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity, and limitations of liability.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">12. Changes to Terms</h2>
+        <p>We reserve the right to modify these Terms at any time. We will provide notice of material changes by posting the updated Terms on our website. Your continued use of the Service after such changes constitutes your acceptance of the new Terms.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">13. Governing Law</h2>
+        <p>These Terms shall be governed by and construed in accordance with the laws of South Africa, without regard to its conflict of law provisions.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">14. Dispute Resolution</h2>
+        <p>Any dispute arising out of or relating to these Terms or the Service shall be resolved through binding arbitration in accordance with the rules of the Arbitration Foundation of Southern Africa. The arbitration shall take place in South Africa, and the arbitration proceedings shall be conducted in English.</p>
+        
+        <h2 class="text-xl font-semibold mt-8 mb-4">15. Miscellaneous</h2>
+        <p>15.1. <strong>Entire Agreement:</strong> These Terms constitute the entire agreement between you and {% get_setting 'APPLICATION_NAME' %} regarding the Service and supersede all prior agreements and understandings.</p>
+        
+        <p>15.2. <strong>Waiver:</strong> Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights.</p>
+        
+        <p>15.3. <strong>Severability:</strong> If any provision of these Terms is held to be invalid or unenforceable, the remaining provisions will remain in full force and effect.</p>
+        
+        <p>15.4. <strong>Assignment:</strong> You may not assign or transfer these Terms without our prior written consent. We may assign these Terms without restriction.</p>
+        <p>15.5. <strong>Tools:</strong>
+        We provide certain free tools such as website health monitoring and SEO page audits ("Free Tools"). These Free Tools are:
+
+        Provided "as is" with no warranties or guarantees of any kind, express or implied
+        May be subject to third-party licenses which you must respect and comply with
+        Not included as part of your monthly subscription
+        Subject to modification, limitation, or removal at any time at our sole discretion without prior notice
+        Subject to rate limits based on your usage and subscription plan
+
+        Your use of these Free Tools constitutes acceptance of these terms and conditions. We reserve the right to discontinue any Free Tool or convert it to a paid feature at any time.
+        </p>
+        <h2 class="text-xl font-semibold mt-8 mb-4">16. Contact Us</h2>
+        <p>If you have any questions about these Terms, please contact us at:</p>
+        <p>Email: {% get_setting 'SUPPORT_EMAIL' %}</p>
+    </div>
+</div>
+{% endblock %}

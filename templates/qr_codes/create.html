@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-slate-900 mb-2">Create QR Code</h1>
+        <p class="text-slate-600">Create a new QR code for your business or personal use.</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+            <!-- Left side - Form -->
+            <div class="p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-slate-200">
+                <form method="POST" class="space-y-6">
+                    {% csrf_token %}
+                    
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                            placeholder="My QR Code"
+                            required
+                        >
+                        <p class="mt-1 text-sm text-slate-500">Give your QR code a descriptive name to easily identify it later.</p>
+                    </div>
+                    
+                    <div>
+                        <label for="content_type" class="block text-sm font-medium text-slate-700 mb-1">Content Type</label>
+                        <select 
+                            id="content_type" 
+                            name="content_type" 
+                            class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                            required
+                        >
+                            <option value="text">Text</option>
+                            <option value="url">URL</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="content" class="block text-sm font-medium text-slate-700 mb-1">Content</label>
+                        <textarea 
+                            id="content" 
+                            name="content" 
+                            rows="4" 
+                            class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                            placeholder="Enter URL or text content for your QR code"
+                            required
+                        ></textarea>
+                        <p class="mt-1 text-sm text-slate-500" id="content-help-text">Enter the URL or text you want to encode in the QR code.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="foreground_color" class="block text-sm font-medium text-slate-700 mb-1">Foreground Color</label>
+                            <div class="flex items-center">
+                                <input 
+                                    type="color" 
+                                    id="foreground_color" 
+                                    name="foreground_color" 
+                                    value="#000000"
+                                    class="h-10 w-10 border border-slate-300 rounded mr-2"
+                                >
+                                <input 
+                                    type="text" 
+                                    id="foreground_color_text" 
+                                    value="#000000"
+                                    class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                                    readonly
+                                >
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="background_color" class="block text-sm font-medium text-slate-700 mb-1">Background Color</label>
+                            <div class="flex items-center">
+                                <input 
+                                    type="color" 
+                                    id="background_color" 
+                                    name="background_color" 
+                                    value="#FFFFFF"
+                                    class="h-10 w-10 border border-slate-300 rounded mr-2"
+                                >
+                                <input 
+                                    type="text" 
+                                    id="background_color_text" 
+                                    value="#FFFFFF"
+                                    class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                                    readonly
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center pt-4">
+                        <a href="{% url 'qr_codes_list' %}" class="text-sm text-slate-600 hover:text-slate-900">Cancel</a>
+                        <button 
+                            type="submit" 
+                            class="bg-blue-700 hover:bg-blue-800 text-white font-medium py-3 px-6 rounded-lg transition-colors"
+                        >
+                            Create QR Code
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Right side - Preview -->
+            <div class="p-6 md:p-8 bg-slate-50">
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">QR Code Preview</h3>
+                
+                <!-- QR code preview -->
+                <div class="aspect-square w-full max-w-sm mx-auto">
+                    <div id="qr-preview" class="flex flex-col items-center justify-center h-full border-2 border-dashed border-slate-300 rounded-lg bg-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-slate-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+                        </svg>
+                        <p class="text-slate-500 text-center px-4">Fill out the form to see a preview of your QR code</p>
+                    </div>
+                </div>
+                
+                <!-- Tips -->
+                <div class="mt-6">
+                    <h4 class="text-sm font-medium text-slate-700 mb-2">Tips for QR Codes:</h4>
+                    <ul class="space-y-1 text-sm text-slate-600">
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-blue-600 flex-shrink-0 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Use high contrast colors for better scanning</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-blue-600 flex-shrink-0 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Keep URLs short for simpler QR codes</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-blue-600 flex-shrink-0 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Test your QR code on different devices</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const contentTypeSelect = document.getElementById('content_type');
+    const contentInput = document.getElementById('content');
+    const contentHelpText = document.getElementById('content-help-text');
+    const form = document.querySelector('form');
+    const foregroundColorInput = document.getElementById('foreground_color');
+    const backgroundColorInput = document.getElementById('background_color');
+    const foregroundColorText = document.getElementById('foreground_color_text');
+    const backgroundColorText = document.getElementById('background_color_text');
+    
+    // Create error message element
+    const errorElement = document.createElement('p');
+    errorElement.className = 'mt-1 text-xs text-red-600 hidden';
+    errorElement.id = 'content-error';
+    contentInput.parentNode.insertBefore(errorElement, contentInput.nextSibling);
+    
+    // URL validation function
+    function isValidUrl(string) {
+        string = string.trim();
+        
+        // Check if it has http:// or https:// protocol
+        if (!string.match(/^https?:\/\//i)) {
+            return false;
+        }
+        
+        try {
+            const url = new URL(string);
+            
+            // Check if it has a valid domain with at least one dot and valid TLD
+            const hostnameParts = url.hostname.split('.');
+            if (hostnameParts.length < 2) {
+                return false;
+            }
+            
+            // Check that the TLD is at least 2 characters
+            const tld = hostnameParts[hostnameParts.length - 1];
+            if (tld.length < 2) {
+                return false;
+            }
+            
+            return true;
+        } catch (_) {
+            return false;
+        }
+    }
+    
+    // Validate input when submitting
+    form.addEventListener('submit', function(e) {
+        const contentType = contentTypeSelect.value;
+        const content = contentInput.value;
+        
+        // Only validate URLs
+        if (contentType === 'url') {
+            const trimmedContent = content.trim();
+            contentInput.value = trimmedContent; // Remove whitespace
+            
+            if (!isValidUrl(trimmedContent)) {
+                e.preventDefault(); // Stop form submission
+                errorElement.textContent = 'Please enter a valid URL (e.g., https://example.com)';
+                errorElement.classList.remove('hidden');
+                contentInput.classList.add('border-red-500');
+                contentInput.focus();
+            } else {
+                errorElement.classList.add('hidden');
+                contentInput.classList.remove('border-red-500');
+            }
+        }
+    });
+    
+    // Update help text based on content type
+    contentTypeSelect.addEventListener('change', function() {
+        if (this.value === 'url') {
+            contentInput.placeholder = 'https://example.com';
+            contentHelpText.textContent = 'Enter the URL you want to encode in the QR code.';
+        } else {
+            contentInput.placeholder = 'Enter text content for your QR code';
+            contentHelpText.textContent = 'Enter the text you want to encode in the QR code.';
+            errorElement.classList.add('hidden');
+            contentInput.classList.remove('border-red-500');
+        }
+    });
+    
+    // Update color text inputs when color inputs change
+    foregroundColorInput.addEventListener('input', function() {
+        foregroundColorText.value = this.value;
+    });
+    
+    backgroundColorInput.addEventListener('input', function() {
+        backgroundColorText.value = this.value;
+    });
+});
+</script>
+{% endblock %}

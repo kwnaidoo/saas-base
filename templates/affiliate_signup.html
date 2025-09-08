@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-slate-900 mb-2">Affiliate Program Signup</h1>
+        <p class="text-lg text-slate-600">Join our affiliate program and start earning commissions</p>
+    </div>
+
+    {% if error %}
+    <div class="p-4 mb-6 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-8">
+        <div class="mb-8">
+            <h2 class="text-xl font-semibold text-slate-900 mb-4">Terms and Conditions</h2>
+            <div class="max-h-96 overflow-y-auto border border-gray-200 rounded-lg p-6 bg-gray-50 text-sm">
+                <p class="mb-4">These Terms and Conditions (the "Agreement") govern your participation in the "Plexcorp (Pty) Ltd" with registration number 2023/535535/07, Affiliate Programme (the "Programme"). By signing up for the Programme, you (the "Affiliate") agree to be bound by this Agreement with "Plexcorp (Pty) Ltd" (the "Company," "we," "us," or "our"). Please read this Agreement carefully.</p>
+
+                <h3 class="font-semibold mb-2">1. Definitions</h3>
+                <p class="mb-4">Affiliate: An individual or entity that has successfully applied and been accepted into the Programme.<br>
+Company: "Plexcorp (Pty) Ltd".<br>
+Subscriber: A customer who signs up for a paid subscription plan offered by the Company through an Affiliate's unique referral link or code.<br>
+Subscription Plan(s): The recurring subscription packages offered by the Company, currently including:<br>
+R199 Plan<br>
+R499 Plan<br>
+R799 Plan<br>
+Commission: The recurring monthly fee payable to the Affiliate for each active, paying Subscriber successfully referred by them, subject to the terms herein.<br>
+Successful Debit Order: The successful collection of the monthly subscription fee from a Subscriber's nominated bank account by the Company or its payment processor.<br>
+Affiliate Link/Code: A unique tracking link or code provided by the Company to the Affiliate to track referrals.<br>
+Programme Portal: The online platform provided by the Company where Affiliates can manage their account, access marketing materials, and view referral and commission statistics.<br>
+Net Subscription Fee: The actual subscription fee received by the Company from a Subscriber after any discounts, taxes, or payment processing fees, as applicable.</p>
+
+                <h3 class="font-semibold mb-2">2. Enrollment in the Affiliate Program</h3>
+                <p class="mb-4">2.1. Application: To enroll in the Programme, you must submit a complete and accurate application through the Company's designated platform.<br>
+2.2. Acceptance: The Company reserves the right to accept or reject any application at its sole discretion. Reasons for rejection may include, but are not limited to, incomplete applications, websites or promotional methods deemed unsuitable for the Program (e.g., containing offensive, discriminatory, or illegal content), or potential conflict of interest.<br>
+2.3. Account: Upon acceptance, you will be provided with access to an Affiliate account and your unique Affiliate Link/Code. You are responsible for maintaining the confidentiality of your account information and for all activities that occur under your account.</p>
+
+                <h3 class="font-semibold mb-2">3. Affiliate Obligations and Conduct</h3>
+                <p class="mb-4">3.1. Promotion: Affiliates shall promote the Company's Subscription Plans using their unique Affiliate Link/Code in a lawful, ethical, and professional manner.<br>
+3.2. Marketing Materials: Affiliates may use approved marketing materials provided by the Company. Any custom-created materials must be approved by the Company in writing prior to use. Affiliates shall not alter the Company's logos or trademarks without prior written consent.<br>
+3.3. Prohibited Activities: Affiliates shall not:<br>
+- Engage in any form of spamming or unsolicited commercial email.<br>
+- Make false, misleading, or exaggerated claims about the Company's services or Subscription Plans.<br>
+- Use their Affiliate Link/Code for their own personal subscriptions.<br>
+- Offer unofficial discounts, rebates, or incentives to encourage sign-ups without prior written consent from the Company.<br>
+- Bid on the Company's brand name, trademarks, or any variations or misspellings thereof in any pay-per-click advertising campaigns (e.g., Google Ads) without prior written consent.<br>
+- Use any technology or method to artificially inflate clicks or sales, including but not limited to cookie stuffing, spyware, or adware.<br>
+- Promote the Company's services on websites or platforms that contain or promote illegal activities, violence, discrimination, sexually explicit content, or any content deemed offensive or inappropriate by the Company.<br>
+- Infringe upon the intellectual property rights of the Company or any third party.<br>
+3.4. Disclosure: Affiliates must clearly and conspicuously disclose their affiliate relationship with the Company in all promotions, as required by applicable laws and advertising standards (e.g., including a statement like "This is an affiliate link and I may earn a commission if you subscribe through it" or similar). This includes compliance with the Advertising Regulatory Board (ARB) Code of Conduct in South Africa, where applicable.<br>
+3.5. Compliance with Laws: Affiliates shall comply with all applicable laws, regulations, and codes of conduct in their marketing activities, including but not limited to the Consumer Protection Act 68 of 2008 ("CPA") and the Protection of Personal Information Act 4 of 2013 ("POPIA") in South Africa.</p>
+
+                <h3 class="font-semibold mb-2">4. Commission Structure and Payment</h3>
+                <p class="mb-4">4.1. Commission Rates: Affiliates will earn a recurring monthly commission for each active, paying Subscriber they refer, based on the Subscription Plan the Subscriber signs up for:<br>
+R199 Plan: R80 recurring monthly commission.<br>
+R499 Plan: R200 recurring monthly commission.<br>
+R799 Plan: R320 recurring monthly commission.<br>
+4.2. Condition for Commission Payment: Commission for any given month is earned and becomes payable only after a Successful Debit Order for that month's subscription fee has been processed from the referred Subscriber's bank account.<br>
+4.3. Recurring Commission: The commission is recurring and will be paid monthly for as long as the referred Subscriber remains an active, paying subscriber to the specific Subscription Plan.<br>
+If a Subscriber cancels their subscription, or if their debit order fails and is not rectified within a period determined by the Company (e.g., before the next billing cycle), the recurring commission for that Subscriber will cease from the month of cancellation or failed payment.<br>
+If a Subscriber upgrades or downgrades their Subscription Plan, the Affiliate's commission will be adjusted to the rate applicable to the new Subscription Plan, effective from the next Successful Debit Order on the new plan.<br>
+4.4. Payment Schedule: Commissions earned in a calendar month will be processed and paid to the Affiliate within a specified period (e.g., 30 days) following the end of that month, provided the conditions in 4.2 are met. The Company will communicate the exact payment dates and schedule through the Program Portal or via email.<br>
+4.5. Payment Method: Payments will be made via Electronic Funds Transfer (EFT) to the South African bank account provided by the Affiliate. Affiliates are responsible for providing accurate bank details and for any bank charges incurred.<br>
+4.6. Refunds, Chargebacks, and Reversals: If a Subscriber obtains a refund for a payment for which the Affiliate has already received a commission, the Company reserves the right to deduct the corresponding commission amount from the Affiliate's future payments or demand repayment. If a debit order is reversed or results in a chargeback after a commission has been paid for that transaction, the Company will deduct the relevant commission from future payments or demand repayment.<br>
+4.7. Tracking and Reporting: All referrals and commissions will be tracked through the Company's affiliate tracking system. Affiliates will have access to the Program Portal to view their referral statistics and earned commissions. The Company's tracking shall be the sole and definitive source for determining earned commissions.<br>
+4.8. Taxes: The Affiliate is solely responsible for any and all tax obligations, including income tax, arising from the commissions earned under this Agreement. The Company will not withhold any taxes from commission payments unless required by law.</p>
+
+                <h3 class="font-semibold mb-2">5. Term and Termination</h3>
+                <p class="mb-4">5.1. Term: This Agreement shall commence upon the Affiliate's acceptance into the Programme and will continue until terminated by either party.<br>
+5.2. Termination by Affiliate: The Affiliate may terminate this Agreement at any time, with or without cause, by providing written notice to the Company.<br>
+5.3. Termination by Company: The Company may terminate this Agreement at any time, with or without cause, by providing written notice to the Affiliate. The Company may also terminate this Agreement immediately if the Affiliate breaches any material term of this Agreement or engages in any activity deemed harmful to the Company's reputation or business.<br>
+5.4. Effect of Termination: Upon termination, the Affiliate shall immediately cease all use of the Company's marketing materials and Affiliate Links/Codes. The Affiliate will be entitled to receive any outstanding commissions that were legitimately earned prior to the effective date of termination, subject to the conditions in Section 4. No further commissions will accrue or be paid for any Subscribers referred by the Affiliate after the termination date. Recurring commissions for previously referred, active, and paying Subscribers will cease upon termination of the Affiliate's participation in the Programme, unless otherwise agreed in writing by the Company at its sole discretion.</p>
+
+                <p class="mb-4"><strong>Contact Information:</strong><br>
+Plexcorp (Pty) Ltd<br>
+No.5 Strelitzia Gardens<br>
+15 Lillyvale Road<br>
+Ashley<br>
+Pinetown<br>
+3610<br>
+support@trendingtopics.co.za<br>
+www.trendingtopics.co.za</p>
+            </div>
+        </div>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            <div class="flex items-start">
+                <div class="flex items-center h-5">
+                    <input id="agree_terms" name="agree_terms" type="checkbox" class="focus:ring-green-500 h-4 w-4 text-green-600 border-gray-300 rounded" required>
+                </div>
+                <div class="ml-3 text-sm">
+                    <label for="agree_terms" class="font-medium text-gray-700">
+                        I have read and agree to the Terms and Conditions of the Affiliate Program
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <button type="submit" class="px-8 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors">
+                    <i class="fas fa-handshake mr-2"></i>
+                    Agree and Become an Affiliate
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

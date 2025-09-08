@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center mb-10">
+        <h1 class="text-3xl font-bold text-slate-900 mb-2">Users Report</h1>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">Administrative view of all system users, their teams, and subscriptions.</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">User</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Email</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Team</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Subscription Plan</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Join Date</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-slate-200">
+                    {% for data in user_data %}
+                    <tr {% if forloop.counter|divisibleby:2 %}class="bg-slate-50"{% endif %}>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div>
+                                    <div class="text-sm font-medium text-slate-900">{{ data.user.first_name }} {{ data.user.last_name }}</div>
+                                    <div class="text-xs text-slate-500">ID: {{ data.user.id }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-slate-900">{{ data.user.email }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            {% if data.profile %}
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {% if data.profile.is_active %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">
+                                    {% if data.profile.is_active %}Active{% else %}Inactive{% endif %}
+                                </span>
+                                {% if data.profile.is_confirmed %}
+                                <span class="ml-1 px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    Verified
+                                </span>
+                                {% else %}
+                                <span class="ml-1 px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                    Unverified
+                                </span>
+                                {% endif %}
+                            {% else %}
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
+                                    Unknown
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            {% if data.team %}
+                                <div class="text-sm text-slate-900">{{ data.team.team_name }}</div>
+                                <div class="text-xs text-slate-500">ID: {{ data.team.id }}</div>
+                            {% else %}
+                                <div class="text-sm text-slate-500">No team</div>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-slate-900">{{ data.subscription_plan }}</div>
+                            {% if data.subscription %}
+                                <div class="text-xs text-slate-500">
+                                    {% if data.subscription.subscription_cancel_date %}
+                                        Expires: {{ data.subscription.subscription_cancel_date|date:"M d, Y" }}
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                            {{ data.user.date_joined|date:"M d, Y" }}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-4 text-center text-sm text-slate-500">
+                            No users found in the system.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Pagination -->
+    {% if user_data.paginator.num_pages > 1 %}
+    <div class="mt-6 flex justify-center">
+        <nav class="flex items-center space-x-2" aria-label="Pagination">
+            {% if user_data.has_previous %}
+            <a href="?page={{ user_data.previous_page_number }}" class="px-3 py-2 rounded-md bg-slate-100 text-slate-700 text-sm hover:bg-slate-200">
+                Previous
+            </a>
+            {% else %}
+            <span class="px-3 py-2 rounded-md bg-slate-50 text-slate-400 text-sm">
+                Previous
+            </span>
+            {% endif %}
+            
+            <span class="text-sm text-slate-600">
+                Page {{ user_data.number }} of {{ user_data.paginator.num_pages }}
+            </span>
+            
+            {% if user_data.has_next %}
+            <a href="?page={{ user_data.next_page_number }}" class="px-3 py-2 rounded-md bg-slate-100 text-slate-700 text-sm hover:bg-slate-200">
+                Next
+            </a>
+            {% else %}
+            <span class="px-3 py-2 rounded-md bg-slate-50 text-slate-400 text-sm">
+                Next
+            </span>
+            {% endif %}
+        </nav>
+    </div>
+    {% endif %}
+    
+    <div class="mt-6 flex justify-end">
+        <a href="{% url 'profile' %}" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors">
+            Back to Profile
+        </a>
+    </div>
+</div>
+{% endblock %}

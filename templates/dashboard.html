@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="bg-slate-50 min-h-screen">
+  <header class="pt-8 pb-6">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-10">
+        <h1 class="text-3xl font-bold text-slate-900 mb-2">Dashboard</h1>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">Welcome back. Pick a tool below to get started.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <a href="/account/profile" class="group">
+        <div class="bg-white rounded-xl shadow-sm hover:shadow-md border border-slate-100 p-6 h-full">
+          <h2 class="text-lg font-semibold text-slate-900 mb-2 group-hover:text-blue-600">My Profile</h2>
+          <p class="text-sm text-slate-600">Manage your profile, password, and team settings.</p>
+        </div>
+      </a>
+      <a href="/account/billing" class="group">
+        <div class="bg-white rounded-xl shadow-sm hover:shadow-md border border-slate-100 p-6 h-full">
+          <h2 class="text-lg font-semibold text-slate-900 mb-2 group-hover:text-blue-600">Billing</h2>
+          <p class="text-sm text-slate-600">View plans, change subscriptions, and billing info.</p>
+        </div>
+      </a>
+    </div>
+  </main>
+</div>
+
+{% endblock %}

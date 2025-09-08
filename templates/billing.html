@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center mb-10">
+        <h1 class="text-3xl font-bold text-slate-900 mb-2">Billing & Subscription</h1>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">All transactions are processed securely by <a href="https://paystack.com/za/about?q=/about" class="text-blue-700" target="_blank">PayStack</a>.</p>
+    </div>
+
+    {% if error %}
+    <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+        {{error}}
+    </div>
+    {% endif %}
+    
+    {% if success %}
+    <div class="p-4 mb-4 text-sm text-green-800 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400" role="alert">
+        {{success}}
+    </div>
+    {% endif %}
+
+    
+    <div class="grid md:grid-cols-{% if credit_usages %}4{% else %}3{% endif %} gap-8">
+        <!-- User Info and Current Plan Card -->
+        <div class="md:col-span-1 bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+            <div class="text-center">
+                <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user text-primary text-4xl"></i>
+                </div>
+                <h2 class="text-xl font-semibold text-slate-900">{{user.first_name}} {{user.last_name}}</h2>
+                <p class="text-slate-600 mb-6">{{team.team_name}}</p>
+            </div>
+
+            {% if subscription %}
+            <div class="bg-slate-50 rounded-lg p-4 mb-6">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-slate-900 font-extrabold">{{subscription.subscription_plan.plan_name}}</span>
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Active</span>
+                </div>
+                {% if subscription.subscription_cancel_date %}
+                <p class="text-slate-600">Expires on: {{ subscription.subscription_cancel_date|date:"F j, Y" }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="space-y-4">
+                {% if request.user.user_profile.can_manage_team %}
+                {% if subscription and subscription.subscription_plan.must_hide_pan is False %}
+
+                <a href="/account/subscription/link" target="_blank" class="block w-full text-center py-3 px-4 bg-white border border-primary text-primary hover:bg-primary/10 rounded-lg transition-colors">
+                    <i class="fas fa-credit-card mr-2"></i> Update Card Details
+                </a>
+                {% endif %}
+                {% endif %}
+                
+                <a href="/account/affiliate-commission/" class="block w-full text-center py-3 px-4 bg-white border border-green-500 text-green-600 hover:bg-green-50 rounded-lg transition-colors">
+                    <i class="fas fa-money-bill-wave mr-2"></i> My Commission
+                </a>
+                
+                <a href="/contact" class="block w-full text-center py-3 px-4 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-lg transition-colors">
+                    <i class="fas fa-headset mr-2"></i> Contact Support
+                </a>
+            </div>
+        </div>
+
+        <!-- Subscription Plans -->
+        <div class="md:col-span-{% if credit_usages %}2{% else %}2{% endif %} space-y-6">
+            <div class="p-6 bg-white rounded-xl shadow-lg border border-slate-200">
+                {% if not request.user.user_profile.can_manage_team %}
+                <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+                    Sorry! You do not have permission to change or edit billing information. Please contact your team's admin if you wish to update any billing information, or contact us at <a href="mailto:{% get_setting 'SUPPORT_EMAIL' %}" class="text-blue-700">{% get_setting 'SUPPORT_EMAIL' %}</a> if you are an admin and having trouble updating details.
+                  </div>
+                {% endif %}
+                <h2 class="text-xl font-semibold text-slate-900 mb-4">Available Plans </h2>
+                <small class="text-blue-700"><a href="/#pricing" target="_blank" class="text-blue-700 font-semibold">View full plans details</a></small>
+                <div class="space-y-4" plan-code="{{subscription.subscription_plan.plan_code}}">
+                    {% for plan in plans %}
+                    {% if plan.must_hide_pan is False %}
+                    <div class="p-5 rounded-xl shadow-md border border-slate-200 {% if plan == subscription.subscription_plan %} bg-green-200 {% else %} bg-white {% endif %}">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="text-lg font-semibold text-zinc-800">{{plan.plan_name}}</h4>
+                                <p class="text-zinc-600"> {{plan.feature_description}}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-2xl font-bold text-zinc-800">R{{plan.get_price_in_rands}}</span>
+                                <p class="text-zinc-600 text-sm">{{plan.get_friendly_frequency}}</p>
+                            </div>
+                        </div>
+                          {% if plan == subscription.subscription_plan and subscription.subscription_cancel_date is not None %}
+                                <span class="text-red-600 py-2 text-xs font-bold">Note: This subscription has been cancelled but you will still have access until:  {{ subscription.subscription_cancel_date|date:"F j, Y" }}</span>
+                            {% endif %}
+
+                        {% if request.user.user_profile.can_manage_team %}
+                        <div class="mt-4 flex justify-end">
+                            {% if plan == subscription.subscription_plan and subscription.subscription_cancel_date is None %}
+                            <a href="/account/subscription/link" target="_blank" class="py-2 px-4 bg-red-100 text-red-700 hover:bg-red-200 rounded-lg text-sm font-medium transition-colors">
+                                Cancel Plan
+                            </a>
+
+
+                       
+                            {% elif plan != subscription.subscription_plan %}
+                            <a href="/account/plan/switch/{{plan.plan_code}}/" class="py-2 px-4 bg-primary text-zinc-900 hover:bg-primary/90 rounded-lg text-sm font-medium transition-colors">
+                                Switch to this plan
+                            </a>
+                            {% endif %}
+                
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        {% if credit_usages %}
+        <!-- Usage Credits Column -->
+        <div class="md:col-span-1 bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+            <h2 class="text-xl font-semibold text-slate-900 mb-4">Credit Usage</h2>
+            
+            {% for credit_usage in credit_usages %}
+            <div class="bg-slate-50 rounded-lg p-4 mb-4">
+                <h3 class="text-md font-semibold text-slate-900 mb-2">{{ credit_usage.feature }}</h3>
+                <div class="w-full bg-gray-200 rounded-full h-2.5 mb-2">
+                    <div class="{% if credit_usage.feature == 'AI Image Generator' %}bg-blue-600{% elif credit_usage.feature == 'Page Audit' %}bg-purple-600{% else %}bg-primary{% endif %} h-2.5 rounded-full" style="width: {{ credit_usage.percentage }}%"></div>
+                </div>
+                <p class="text-slate-600 text-sm text-right">{{ credit_usage.current_usage|default:0 }} / {{ credit_usage.maximum }} {% if credit_usage.feature == 'AI Image Generator' %}credits{% elif credit_usage.feature == 'Page Audit' %}audits{% else %}items{% endif %} used</p>
+            </div>
+            {% endfor %}
+            
+    
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

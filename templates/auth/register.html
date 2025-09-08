@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="bg-slate-50 py-12 flex flex-col justify-center">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md">
+        <!-- Logo -->
+        <div class="flex justify-center">
+            <svg class="h-12 w-auto text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+        </div>
+        <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+           Create your account
+        </h2>
+        <p class="mt-2 text-center text-sm text-gray-600">
+            Register to access the customer dashboard
+        </p>
+    </div>
+
+    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+            {% if messages %}
+            <div class="mb-4">
+                {% for message in messages %}
+                <div class="p-3 {% if message.tags == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %} rounded text-sm">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form class="space-y-6" action="{% url 'register' %}" method="post">
+                {% csrf_token %}
+                <!-- Hidden field for affiliate code - prioritize URL param, fallback to cookie via JavaScript -->
+                <input type="hidden" id="affiliate_code" name="affiliate_code" value="{{ request.GET.affid|default:'' }}">
+                <!-- Name -->
+                <div>
+                    <label for="id_name" class="block text-sm font-medium text-gray-700">
+                       Your Name <span style="color:red">*</span>
+                    </label>
+                    <div class="mt-1">
+                        <input id="id_name" name="name" type="text" autocomplete="name" required
+                            value="{{ request.POST.name|default:'' }}"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="id_team_name" class="block text-sm font-medium text-gray-700">
+                       Company Name / Team Name <span style="color:red">*</span>
+                    </label>
+                    <div class="mt-1">
+                        <input id="id_team_name" name="team_name" type="text" autocomplete="organization" required
+                            value="{{ request.POST.team_name|default:'' }}"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="id_email" class="block text-sm font-medium text-gray-700">
+                        Email address <span style="color:red">*</span>
+                    </label>
+                    <div class="mt-1">
+                        <input id="id_email" name="email" type="email" autocomplete="email" required
+                            value="{{ request.POST.email|default:'' }}"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="id_register_password1" class="block text-sm font-medium text-gray-700">
+                        Password <span style="color:red">*</span>
+                    </label>
+                    <div class="mt-1">
+                        <input id="id_register_password1" name="password1" type="password" autocomplete="new-password" required
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div>
+                    <label for="id_register_password2" class="block text-sm font-medium text-gray-700">
+                        Confirm Password <span style="color:red">*</span>
+                    </label>
+                    <div class="mt-1">
+                        <input id="id_register_password2" name="password2" type="password" autocomplete="new-password" required
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit"
+                        class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-zinc-900 bg-primary focus:outline-none focus:ring-2 focus:ring-offset-2">
+                        Create account
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">
+                            Already have an account?
+                        </span>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <a href="{% url 'login' %}" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-blue-600 bg-white border-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Sign in
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const passwordField = document.getElementById('id_register_password1');
+        const confirmPasswordField = document.getElementById('id_register_password2');
+        const form = document.querySelector('form');
+        
+        // Create validation status elements
+        const validationContainer = document.createElement('div');
+        validationContainer.className = 'mt-2 text-sm';
+        passwordField.parentNode.appendChild(validationContainer);
+        
+        const lengthCheck = document.createElement('div');
+        lengthCheck.className = 'text-red-500';
+        lengthCheck.innerHTML = '❌ At least 8 characters';
+        validationContainer.appendChild(lengthCheck);
+        
+        const numberCheck = document.createElement('div');
+        numberCheck.className = 'text-red-500';
+        numberCheck.innerHTML = '❌ Contains a number';
+        validationContainer.appendChild(numberCheck);
+        
+        const uppercaseCheck = document.createElement('div');
+        uppercaseCheck.className = 'text-red-500';
+        uppercaseCheck.innerHTML = '❌ Contains an uppercase letter';
+        validationContainer.appendChild(uppercaseCheck);
+        
+        const matchCheck = document.createElement('div');
+        matchCheck.className = 'text-red-500 hidden';
+        matchCheck.innerHTML = '❌ Passwords match';
+        confirmPasswordField.parentNode.appendChild(matchCheck);
+        
+        // Update validation status
+        function validatePassword() {
+            const password = passwordField.value;
+            
+            // Length check
+            if (password.length >= 8) {
+                lengthCheck.className = 'text-green-500';
+                lengthCheck.innerHTML = '✅ At least 8 characters';
+            } else {
+                lengthCheck.className = 'text-red-500';
+                lengthCheck.innerHTML = '❌ At least 8 characters';
+            }
+            
+            // Number check
+            if (/\d/.test(password)) {
+                numberCheck.className = 'text-green-500';
+                numberCheck.innerHTML = '✅ Contains a number';
+            } else {
+                numberCheck.className = 'text-red-500';
+                numberCheck.innerHTML = '❌ Contains a number';
+            }
+            
+            // Uppercase check
+            if (/[A-Z]/.test(password)) {
+                uppercaseCheck.className = 'text-green-500';
+                uppercaseCheck.innerHTML = '✅ Contains an uppercase letter';
+            } else {
+                uppercaseCheck.className = 'text-red-500';
+                uppercaseCheck.innerHTML = '❌ Contains an uppercase letter';
+            }
+        }
+        
+        // Check if passwords match
+        function checkPasswordsMatch() {
+            if (confirmPasswordField.value) {
+                matchCheck.classList.remove('hidden');
+                if (passwordField.value === confirmPasswordField.value) {
+                    matchCheck.className = 'text-green-500';
+                    matchCheck.innerHTML = '✅ Passwords match';
+                } else {
+                    matchCheck.className = 'text-red-500';
+                    matchCheck.innerHTML = '❌ Passwords do not match';
+                }
+            } else {
+                matchCheck.classList.add('hidden');
+            }
+        }
+        
+        // Validate the form before submission
+        form.addEventListener('submit', function(e) {
+            validatePassword();
+            checkPasswordsMatch();
+            
+            const password = passwordField.value;
+            const isValid = 
+                password.length >= 8 && 
+                /\d/.test(password) && 
+                /[A-Z]/.test(password) &&
+                password === confirmPasswordField.value;
+                
+            if (!isValid) {
+                e.preventDefault();
+                if (password !== confirmPasswordField.value) {
+                    alert('Passwords do not match');
+                } else {
+                    alert('Please ensure your password meets all requirements');
+                }
+            }
+        });
+        
+        // Add event listeners
+        passwordField.addEventListener('input', validatePassword);
+        passwordField.addEventListener('input', checkPasswordsMatch);
+        confirmPasswordField.addEventListener('input', checkPasswordsMatch);
+        
+        // Initial validation
+        validatePassword();
+    });
+    </script>
+    
+    <!-- Script to handle affiliate codes -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // If no affiliate code in the URL, check for cookie
+            const affiliateInput = document.getElementById('affiliate_code');
+            if (!affiliateInput.value) {
+                // Function to get cookie value
+                function getCookie(name) {
+                    const cookieName = `${name}=`;
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        let cookie = cookies[i].trim();
+                        if (cookie.indexOf(cookieName) === 0) {
+                            return cookie.substring(cookieName.length, cookie.length);
+                        }
+                    }
+                    return null;
+                }
+                
+                // Get affiliate code from cookie and set in form if found
+                const affiliateCode = getCookie('affiliate_code');
+                if (affiliateCode) {
+                    affiliateInput.value = affiliateCode;
+                    console.log('Applied affiliate code from cookie:', affiliateCode);
+                }
+            } else {
+                console.log('Using affiliate code from URL:', affiliateInput.value);
+            }
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-6">
+    <h1 class="text-2xl font-bold mb-6">Short Links Manager</h1>
+    
+    <div class="mb-6 flex justify-between items-center">
+        <form method="GET" action="{% url 'short_links' %}" class="flex-grow max-w-3xl">
+            <div class="flex">
+                <input 
+                    type="text" 
+                    name="q" 
+                    value="{{ query }}" 
+                    placeholder="Search by name, URL or shortlink..." 
+                    class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                <button 
+                    type="submit" 
+                    class="px-4 py-2 bg-blue-500 text-white rounded-r-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                    Search
+                </button>
+            </div>
+        </form>
+        
+        <a href="{% url 'short_link_create' %}" class="ml-4 px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Create New Link
+        </a>
+    </div>
+    
+    {% if message %}
+    <div class="mb-4 p-4 rounded-md {% if 'success' in message %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
+        {{ message }}
+    </div>
+    {% endif %}
+    
+    <!-- Short Links Table -->
+    <div class="mt-6" style="min-height: 300px;">
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-200">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Short Link</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Target URL</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Expires On</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Visits</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for link in short_links %}
+                    <tr>
+                        <td class="px-4 py-3 text-sm">{{ link.name }}</td>
+                        <td class="px-4 py-3 text-sm">
+                            <code class="bg-gray-100 px-2 py-1 rounded"><a href="{{ link.shortlink }}">{{ link.shortlink }}</a></code>
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                            <div class="truncate max-w-xs">
+                                <a href="{{ link.website_url }}" target="_blank" class="text-blue-500 hover:underline">
+                                    {{ link.website_url }}
+                                </a>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                            {% if link.expires_on %}
+                                {{ link.expires_on|date:"M d, Y H:i" }}
+                            {% else %}
+                                <span class="text-gray-400">Never</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                            <div class="flex space-x-2">
+                                <span class="whitespace-nowrap">
+                                    <span class="font-medium">{{ link.total_visits }}</span> 
+                                    <span class="text-gray-500">total</span>
+                                </span>
+                                <span class="whitespace-nowrap">
+                                    <span class="font-medium">{{ link.unique_visits }}</span> 
+                                    <span class="text-gray-500">unique</span>
+                                </span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                            <div class="flex space-x-2">
+                                <a href="{% url 'short_link_edit' link.id %}" class="text-blue-500 hover:text-blue-700">
+                                    Edit
+                                </a>
+                                <form method="POST" action="{% url 'short_link_delete' link.id %}" class="inline">
+                                    {% csrf_token %}
+                                    <button type="submit" 
+                                        onclick="return confirm('Are you sure you want to delete \'{{ link.name }}\'? This action cannot be undone.')"
+                                        class="text-red-500 hover:text-red-700 bg-transparent border-0">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-4 py-8 text-center text-gray-500">
+                            No short links found. Create one using the button above.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

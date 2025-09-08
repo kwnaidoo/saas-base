@@ -1,0 +1,41 @@
+{
+  "name": "trending",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "./node_modules/.bin/tailwindcss -i ./static/css/input.css -o ./static/css/tailwind.css",
+    "build:css:prod": "./node_modules/.bin/tailwindcss -i ./static/css/input.css -o ./static/css/tailwind.css --minify",
+    "build:js": "webpack",
+    "build:js:prod": "NODE_ENV=production webpack",
+    "build": "npm run build:css && npm run build:js",
+    "build:prod": "npm run build:css:prod && npm run build:js:prod",
+    "watch:css": "./node_modules/.bin/tailwindcss -i ./static/css/input.css -o ./static/css/tailwind.css --watch",
+    "watch:js": "webpack --watch",
+    "watch": "npm run watch:css & npm run watch:js",
+    "dev": "npm run watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwnaidoo/saasbase.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kwnaidoo/saasbase/issues"
+  },
+  "homepage": "https://github.com/kwnaidoo/saasbase#readme",
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.3.3",
+    "webpack": "^5.99.7",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.9"
+  }
+}

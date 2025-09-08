@@ -1,0 +1,623 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-cover bg-center" style="background-image: url('https://f005.backblazeb2.com/file/trendingtopics/darken-word-soup.jpg');">
+    <!-- Dark overlay to ensure text remains readable -->
+    <div class="absolute inset-0 bg-slate-900/70"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 md:pt-24 md:pb-32 relative z-10">
+        <div class="flex flex-col md:flex-row items-center">
+            <!-- Left Side (Text Content) -->
+            <div class="md:w-1/2 md:pr-8 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                    Discover South Africa's <span class="text-transparent text-3xl bg-clip-text bg-white">Trending Searches</span>
+                </h1>
+                <p class="text-lg text-white/90 mb-8 max-w-lg">
+                    Discover what South Africans are searching for online and get valuable insights into trending keywords to boost your SEO and content strategy.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="/register" class="inline-flex justify-center items-center px-6 py-3 bg-primary hover:bg-primary/90 text-zinc-900 font-medium rounded-lg text-center transition-colors">
+                        Start Your Free Trial
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="/#use-cases" class="inline-flex justify-center items-center px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium rounded-lg text-center transition-colors">
+                        Learn More
+                    </a>
+                </div>
+                <div class="mt-6 flex items-center text-sm text-white/80">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                    No credit card required for 14-day trial
+                </div>
+            </div>
+
+            <!-- Right Side (Image/Mockup) -->
+            <div class="md:w-1/2 relative">
+                <div class="relative z-10 rounded-xl shadow-2xl overflow-hidden bg-white">
+                    <img src="https://f005.backblazeb2.com/file/trendingtopics/cropped_screenshot.png"
+                         alt="Trending Topics Dashboard" class="w-full h-auto">
+
+                </div>
+                <!-- Floating Elements -->
+                <div class="absolute -top-6 -right-6 w-24 h-24 bg-blue-100 rounded-full filter blur-xl opacity-70 animate-float"></div>
+                <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-purple-100 rounded-full filter blur-xl opacity-70 animate-float" style="animation-delay: 1s;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Powerful Features</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Data rich insights to grow your online presence.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-slate-50 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-search text-primary text-xl"></i>
+
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-3">1M+ keywords</h3>
+                    <p class="text-slate-600">Explore our extensive S.A. database of millions of keywords and discover countless new ideas. Leverage these high-value search terms to optimize your Google Adword campaigns and other marketing efforts.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-slate-50 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-chart-line text-primary text-xl"></i>
+
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-3">Trending data</h3>
+                    <p class="text-slate-600">Using our advanced SEO analytics engine, we can scan millions of searches to identify top trending topics and present these to you in an easy to understand and informative way, making it super simple to spot hot rising trends.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-slate-50 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-history text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-3">Historical Data</h3>
+                    <p class="text-slate-600">View keyword performance over a long period of time up to 5 years, and, easily spot growth and potential new opportunities.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-slate-50 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-tools text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-3">Useful Tools</h3>
+                    <p class="text-slate-600">Tools to help you in everyday tasks such as:<br />
+                    <ol class="max-w-md space-y-1 list-disc list-inside"><li>An AI image generator.</li><li>SEO audit tool.</li><li>Website health monitoring.</li><li>QR code generator.</li></ol> </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-slate-50 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-link text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-3">Short links</h3>
+                    <p class="text-slate-600">Shorten long URLS for use in marketing campaigns to make it easy for customers to visit your landing pages.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-slate-50 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-lightbulb text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-3">Business Ideas</h3>
+                    <p class="text-slate-600">Thinking of starting a business? We've got a database of hundreds of business ideas you can be inspired by and make your own.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section id="use-cases" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Who Can Benefit</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Trending Topics serves a wide variety of professionals and businesses looking to improve their online presence in South Africa.<br /> Here are just a few handful use cases:</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Use Case 1 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="h-40 bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center p-6">
+                        <i class="fas fa-pencil-alt text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-slate-900 mb-3">Content Creators</h3>
+                        <p class="text-slate-600 mb-4">Bloggers, writers, and content producers who want to create relevant content that resonates with South African audiences.</p>
+                        <ul class="space-y-2 text-slate-600">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Discover trending topics that people are actually interested in.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Build your author and topic authority by incorporating Q&A type sections in your articles, derived from SERP Q&A's. </span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Insights into long-tail keywords and competition metrics to help you target audiences better.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Monitor your website pages for SEO issues and downtime.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Use AI to generate images for your blog or socials.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Use Case 2 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="h-40 bg-gradient-to-r from-green-500 to-green-600 flex items-center justify-center p-6">
+                        <i class="fas fa-store text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-slate-900 mb-3">Business Owners</h3>
+                        <p class="text-slate-600 mb-4">Small to medium-sized businesses looking to improve their visibility to South African customers online.</p>
+                        <ul class="space-y-2 text-slate-600">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Research market trends and discover what your competition is ranking for.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Generate short links for your social media posts.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Find long-tail keywords to help optimize your campaign budgets.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Discover new product or service opportunities based on search data and our business ideas database.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Monitor your website pages for SEO issues and downtime.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Use AI to generate images for your blog or socials.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Use Case 3 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="h-40 bg-gradient-to-r from-purple-500 to-purple-600 flex items-center justify-center p-6">
+                        <i class="fas fa-bullhorn text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-slate-900 mb-3">Marketing Agencies</h3>
+                        <p class="text-slate-600 mb-4">Agencies working with South African clients who need data-driven insights to guide their strategies.</p>
+                        <ul class="space-y-2 text-slate-600">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Create marketing proposals with confidence using detailed insights data.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Monitor trending topics and browse millions of keyword ideas with our easy-to-use dashboard.</span>
+                            </li>
+
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Generate short links for your social media posts.</span>
+                            </li>
+ 
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>View CPC costs, and other keyword stats to help improve and optimize Google Adword campaigns.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Monitor your website pages for SEO issues and downtime.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Use AI to generate images for your blog or socials.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Choose the plan that works best for your needs. Start with a 14-day free trial.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Starter Plan -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-transparent hover:border-primary transition-colors">
+                    <div class="p-6 border-b border-slate-100">
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Starter Plan</h3>
+                        <div class="flex items-baseline mt-4 mb-6">
+                            <span class="text-3xl font-extrabold text-slate-900">R199</span>
+                            <span class="text-slate-600 ml-1">/month</span>
+                        </div>
+                        <p class="text-slate-600 text-sm">Perfect for bloggers, solo founders or individuals.</p>
+         
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-4 mb-6">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Full access to rising trends database.</span>
+                            </li>
+              
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Historical trend data for up to 5 years.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Search database of over a million keywords including SERP info such as CPC, intent, similar searches, related questions and more.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Full access to business ideas database.</span>
+                            </li>
+         
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-2.121-4.95a1 1 0 001.415 0L10 11.414l2.707 2.707a1 1 0 001.414-1.414L11.414 10l2.707-2.707a1 1 0 00-1.414-1.414L10 8.586 7.293 5.879a1 1 0 00-1.414 1.414L8.586 10l-2.707 2.707a1 1 0 001.414 1.414z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Additional team members support.</span>
+                            </li> 
+                
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span> Short links service. Limited to 3 URLs. <br /> <small><i class="fa fa-info-circle" title="To protect our system resources, we may need to throttle or move your short link service to an isolated server. In such cases, we'll communicate with you on a individual basis on the best way forward."></i> Rate limits may apply for more than 2k visitors per month based on system availability.</small></span>
+                            </li> 
+                            <li class="flex items-start">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-2.121-4.95a1 1 0 001.415 0L10 11.414l2.707 2.707a1 1 0 001.414-1.414L11.414 10l2.707-2.707a1 1 0 00-1.414-1.414L10 8.586 7.293 5.879a1 1 0 00-1.414 1.414L8.586 10l-2.707 2.707a1 1 0 001.414 1.414z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Tools access: Image generators, page audits, website health checker and more...</span>
+              
+                            </li> 
+                                                <li class="flex items-start">
+                       <br /><br />
+              
+                            </li>
+                     
+                                 
+ 
+                        </ul>
+                        <a href="/register" class="block w-full py-3 px-4 text-center bg-primary hover:bg-primary/90 text-zinc-900 font-medium rounded-lg shadow-sm">
+                            Start Free Trial
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden relative border-2 border-primary">
+                    <div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                        MOST POPULAR
+                    </div>
+                    <div class="p-6 border-b border-slate-100">
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Pro Plan</h3>
+                        <div class="flex items-baseline mt-4 mb-6">
+                            <span class="text-3xl font-extrabold text-slate-900">R499.00</span>
+                            <span class="text-slate-600 ml-2">/month</span>
+                        </div>
+                        <p class="text-slate-600 text-sm">Perfect for small businesses or small marketing teams.</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-4 mb-6">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Full access to rising trends database.</span>
+                            </li>
+         
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Historical trend data for up to 5 years.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Search database of over a million keywords including SERP info such as CPC, intent, similar searches, related questions and more.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Full access to business ideas database.</span>
+                            </li>
+                            
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Share account with up to 5 team members.</span>
+                            </li> 
+                
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Short links service. Limited to 30 URLS.<span> <br /><small> <i class="fa fa-info-circle" title="To protect our system resources, we may need to throttle or move your short link service to an isolated server. In such cases, we'll communicate with you on a individual basis on the best way forward."></i> Rate limits may apply for more than 10k visitors per month based on system availability.</small></span>
+                            </li>  
+                            
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Tools access: Image generators, page audits, website health checker and more... <br /><small> <i class="fa fa-info-circle" title="Generate up to 100 images per month and 500 page audit scans per month."></i> Rate limits apply. <br /><br /></small></span>
+                            </li> 
+                        </ul>
+                        <a href="/register" class="block w-full py-3 px-4 text-center bg-primary hover:bg-primary/90 text-zinc-900 font-medium rounded-lg shadow-sm">
+                            Start Free Trial
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-transparent hover:border-primary transition-colors">
+                    <div class="p-6 border-b border-slate-100">
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Enterprise Plan</h3>
+                        <div class="flex items-baseline mt-4 mb-6">
+                            <span class="text-3xl font-extrabold text-slate-900">R799.00</span>
+                            <span class="text-slate-600 ml-2">/month</span>
+                        </div>
+                        <p class="text-slate-600 text-sm">Perfect for large organizations, marketing agencies or corporate teams.</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-4 mb-6">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Full access to rising trends database.</span>
+                            </li>
+         
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Historical trend data for up to 5 years.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Search database of over a million keywords including SERP info such as CPC, intent, similar searches, related questions and more.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Full access to business ideas database.</span>
+                            </li>
+                            
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Share account with up to 30 team members.</span>
+                            </li> 
+                
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Short links service. Add as many as needed.<span> <br /><small><i class="fa fa-info-circle" title="To protect our system resources, we may need to throttle or move your short link service to an isolated server. In such cases, we'll communicate with you on a individual basis on the best way forward."></i> Rate limiting only in extreme cases thus much higher traffic allowances than the pro plan.</small></span>
+                            </li>  
+                            
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Tools access: Image generators, page audits, website health checker and more... <br /><small> <i class="fa fa-info-circle" title="Generate up to 500 images per month. Page audit scans is a free tools with a fair usage limit of 500 per month."></i> Rate limits apply. <b>5 times</b> more image generations than the pro plan.</small></span>
+                            </li> 
+                        </ul>
+                        <a href="/register" class="block w-full py-3 px-4 text-center bg-primary hover:bg-primary/90 text-zinc-900 font-medium rounded-lg shadow-sm">
+                            Start Free Trial
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center mt-3">
+                <div class="text-red-500"><b>**Note:</b> During the trial period, we give you free limited access to most features regardless of the plan selected.</div>
+                </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+                <p class="text-lg text-slate-600">Have questions? We've got answers.</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- FAQ Item 1 -->
+                <div class="border border-slate-200 rounded-lg">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 focus:outline-none">
+                        <span class="font-medium text-slate-900 text-left">What is Trending Topics?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="faq-icon h-5 w-5 text-slate-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-slate-600">
+                        <p>Trending Topics is a marketing tool that helps you discover what South Africans are searching for via Search Engines like Google. We extract data only for South African searches, thus providing you with relevant local insights. In addition to our comprehensive trends database, we offer various other tools like image generators, short links and more to help you build better marketing campaigns for your audiences.</p>
+                    </div>
+                </div>
+
+            
+                <!-- FAQ Item 2 -->
+                <div class="border border-slate-200 rounded-lg">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 focus:outline-none">
+                        <span class="font-medium text-slate-900 text-left">Where do you get your data from?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="faq-icon h-5 w-5 text-slate-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-slate-600">
+                        <p>We use sophisticated multi-layered systems to gather data from search engines like Google and apply advanced prediction algorithms to generate highly reliable traffic estimations. While no external system can achieve 100% accuracy without direct access to Google's internal network, we continuously validate our results against Google's own tools and other industry providers to ensure the highest possible level of precision and reliability. All data is collected in accordance with applicable South African laws and regulations.</p>
+                    </div>
+                </div>
+                <div class="border border-slate-200 rounded-lg">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 focus:outline-none">
+                        <span class="font-medium text-slate-900 text-left">How do rate limits work?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="faq-icon h-5 w-5 text-slate-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-slate-600">
+                        <p>We try our best to avoid limiting anything on our service, this is why there are no daily or monthly limits on our trends database, so long as you're not spamming our system with scrapers or some automated tool.
+<br /><br />
+For some third-party tools like the image generator, we incur usage costs from our suppliers and therefore cannot provide an unlimited service. In such cases, we allocate you a fixed amount of credit based on your plan. Usually, 1 credit equals one image. Please see the "Billing" section in your customer dashboard for a more detailed breakdown.<br /><br />
+
+When the credits expire, your access to those services will be temporarily paused for that month, and then reactivated in the following month (except for team members and short links where the limit is per account not month). <br /><br />
+
+For our short links service, we may also rate limit visitors accessing your link in extreme cases where the traffic you receive may exhaust our system resources. In such cases, we'll engage with you beforehand to discuss a tailored solution for your needs.</p>
+                    </div>
+                </div>
+
+
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-slate-200 rounded-lg">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 focus:outline-none">
+                        <span class="font-medium text-slate-900 text-left">What's included in the free trial?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="faq-icon h-5 w-5 text-slate-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-slate-600">
+                        <p>The 14-day free trial gives you access to our trends database with no limits and limited access to our other marketing tools. The only feature not enabled on the trial accounts is the ability to invite other users.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="border border-slate-200 rounded-lg">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 focus:outline-none">
+                        <span class="font-medium text-slate-900 text-left">Can I cancel my subscription?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="faq-icon h-5 w-5 text-slate-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-slate-600">
+                        <p>Yes, you can cancel your monthly subscription at any time. Once canceled, you'll continue to have access until the end of your current billing period. We do not offer refunds to prevent abuse of our services; instead, we provide all customers with a 14-day free trial to try our services before subscribing.</p>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-lg">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 focus:outline-none">
+                        <span class="font-medium text-slate-900 text-left">How often do you update your data?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="faq-icon h-5 w-5 text-slate-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-slate-600">
+                        <p>The keywords database is replaced entirely every 6-8 months with fresh data, whilst other aspects of our database such as business ideas, trending topics and some of the keyword data is updated every few weeks partially based on usage.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="border border-slate-200 rounded-lg">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 focus:outline-none">
+                        <span class="font-medium text-slate-900 text-left">How do you process payments and what payment methods do you support?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="faq-icon h-5 w-5 text-slate-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-slate-600">
+                        <p>We do not process payments directly or store any card related information. All payments are securely processed by <a href="https://paystack.com/" target="_blank" style="color:blue;">PayStack</a> - trusted by over 200 000 businesses in Africa. PayStack supports most common credit and debit cards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+<section class="py-20 bg-blue-700 text-white">
+    <div class="max-w-7xl mx-auto px-2 sm:px-4 text-center">
+        <h2 class="text-3xl font-bold mb-6">
+            Ready to discover South Africa's trending searches?
+        </h2>
+        <p class="text-xl text-white/80 mb-10 max-w-5xl mx-auto">
+            Foreign tools like Semrush charge R1800+ per month with strict usage limits. At Trending Topics, we offer unlimited keyword searches with no daily caps (unless you're abusing the system). As a South African company, we understand local data better and therefore can find trends that are much more relevant to us, versus using some generic global tool. Plus, you get bonus tools including AI image generation, short links, and SEO audits all included in one low monthly fee starting from R199 pm.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/register" class="inline-flex justify-center items-center px-8 py-4 bg-primary hover:bg-white/90 text-slate-900 font-bold rounded-lg text-center transition-colors text-lg">
+                Start Your Free Trial
+            </a>
+        </div>
+    </div>
+</section>
+    
+    {% endblock %}

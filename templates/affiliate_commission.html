@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center mb-10">
+        <h1 class="text-3xl font-bold text-slate-900 mb-2">Affiliate Commission Report</h1>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">Track your commissions for referred accounts.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- Sidebar -->
+        <div class="lg:col-span-1 bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+            <div class="text-center">
+                <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user text-primary text-4xl"></i>
+                </div>
+                <h2 class="text-xl font-semibold text-slate-900">{{user.first_name}} {{user.last_name}}</h2>
+                <p class="text-slate-600 mb-6">{{team.team_name}}</p>
+            </div>
+
+            <div class="bg-slate-50 rounded-lg p-4 mb-6">
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">Affiliate Information</h3>
+                <p class="text-slate-700">Your Affiliate Code: <span class="font-semibold">{{ affiliate_code }}</span></p>
+                <p class="text-slate-700 mt-2">Commission Rate: <span class="font-semibold">{{ commission_rate }}%</span></p>
+            </div>
+
+            <div class="space-y-4">
+                <a href="/account/billing" class="block w-full text-center py-3 px-4 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-lg transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Billing
+                </a>
+                <a href="/contact" class="block w-full text-center py-3 px-4 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-lg transition-colors">
+                    <i class="fas fa-headset mr-2"></i> Contact Support
+                </a>
+            </div>
+        </div>
+
+        <!-- Main content - Commission Table -->
+        <div class="lg:col-span-3 bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+            <h2 class="text-xl font-semibold text-slate-900 mb-4">Your Referred Accounts</h2>
+            
+            {% if commission_data %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Team / Business</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Date Signed Up</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Plan Cost</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Est. Commission</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-slate-200">
+                            {% for item in commission_data %}
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">{{ item.business_name }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{{ item.signup_date|date:"F j, Y" }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">R{{ item.plan_cost|floatformat:2 }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">R{{ item.estimated_commission|floatformat:2 }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {% if item.account_status == 'Active' %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">
+                                            {{ item.account_status }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Summary -->
+
+                <div class="mt-6 text-sm text-slate-600">
+                    <p><strong>Note:</strong> Commissions are estimated based on the current plan price and subscription status. Actual payments may vary and are processed on a monthly basis. For any questions regarding your affiliate commission, please contact our support team.</p>
+                </div>
+            {% else %}
+                <div class="bg-blue-50 text-blue-700 p-4 rounded-lg">
+                    <p>You haven't referred any accounts yet. Share your affiliate code <strong>{{ affiliate_code }}</strong> with potential customers to start earning commissions.</p>
+                    <p class="mt-2">When someone registers using your affiliate code, you'll earn {{ commission_rate }}% of their monthly subscription as a commission.</p>
+                </div>
+                
+                <div class="mt-6 bg-white p-4 rounded-lg border border-slate-200">
+                    <h3 class="text-lg font-semibold text-slate-900 mb-2">How to Share Your Affiliate Code</h3>
+                    <p class="text-slate-600 mb-4">You can share your affiliate code in the following ways:</p>
+                    <ol class="list-decimal list-inside text-slate-600 space-y-2">
+                        <li>Add <strong>?affid={{ affiliate_code }}</strong> to the end of any URL on our website</li>
+                        <li>Share your personalized affiliate link: <span class="text-blue-600">https://trendingtopics.co.za/?affid={{ affiliate_code }}</span></li>
+                        <li>Ask potential customers to enter your code <strong>{{ affiliate_code }}</strong> during registration</li>
+                    </ol>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Media Kit Section -->
+    <div class="mt-12 bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+        <h2 class="text-2xl font-semibold text-slate-900 mb-6">
+            <i class="fas fa-download mr-2 text-green-600"></i>
+            Marketing Media Kit
+        </h2>
+        <p class="text-slate-600 mb-6">Download marketing assets to help promote Trending Topics and earn commissions.</p>
+        
+        <div class="space-y-8">
+            <!-- Images Section -->
+            <div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">Banners & Images</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Preview</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">File Name</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Dimensions</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-slate-200">
+                            {% for asset in image_assets %}
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <img src="/static/media-kit/{{ asset.filename }}" alt="{{ asset.name }}" class="h-16 w-auto rounded border border-slate-200">
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">{{ asset.name }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{{ asset.dimensions }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+                                    <a href="/static/media-kit/{{ asset.filename }}" download class="inline-flex items-center px-3 py-1 border border-green-300 text-green-700 hover:bg-green-50 rounded text-xs font-medium transition-colors">
+                                        <i class="fas fa-download mr-1"></i> Download
+                                    </a>
+                                    <button onclick="openHtmlGenerator('{{ asset.filename|escapejs }}', '{{ asset.name|escapejs }}', {{ asset.width }}, {{ asset.height }})" class="inline-flex items-center px-3 py-1 border border-blue-300 text-blue-700 hover:bg-blue-50 rounded text-xs font-medium transition-colors">
+                                        <i class="fas fa-code mr-1"></i> Generate HTML
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Other Files Section -->
+            <div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">Documents & Resources</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {% for asset in other_assets %}
+                    <div class="border border-slate-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <div class="flex items-center mb-3">
+                            <i class="fas {% if asset.extension == 'pdf' %}fa-file-pdf text-red-500{% elif asset.extension == 'docx' %}fa-file-word text-blue-500{% else %}fa-file text-gray-500{% endif %} text-2xl mr-3"></i>
+                            <div>
+                                <h4 class="text-sm font-medium text-slate-900">{{ asset.name }}</h4>
+                                <p class="text-xs text-slate-500 uppercase">{{ asset.extension }} File</p>
+                            </div>
+                        </div>
+                        <a href="/static/media-kit/{{ asset.filename }}" download class="block w-full text-center py-2 px-3 border border-green-300 text-green-700 hover:bg-green-50 rounded text-sm font-medium transition-colors">
+                            <i class="fas fa-download mr-2"></i> Download
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- HTML Generator Modal -->
+<div id="htmlGeneratorModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Generate HTML Code</h3>
+                <button onclick="closeHtmlGenerator()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Left Column: Preview and Slider -->
+                <div>
+                    <div class="mb-6">
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Preview</h4>
+                        <div class="border border-gray-200 rounded-lg p-4 bg-gray-50 text-center">
+                            <img id="previewImage" src="" alt="" class="mx-auto rounded border border-gray-200">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="sizeSlider" class="block text-sm font-medium text-gray-700 mb-2">Image Size: <span id="sizeValue">100%</span></label>
+                        <input type="range" id="sizeSlider" min="10" max="100" value="100" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>10%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Generated HTML Code -->
+                <div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Generated HTML Code</label>
+                        <textarea id="htmlCode" rows="12" class="w-full p-3 border border-gray-300 rounded-md bg-gray-50 text-sm font-mono" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end space-x-3">
+                <button onclick="closeHtmlGenerator()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition-colors">
+                    Cancel
+                </button>
+                <button onclick="copyHtmlCode()" class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors">
+                    <i class="fas fa-copy mr-2"></i> Copy Code
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentImageData = {};
+
+function openHtmlGenerator(filename, name, originalWidth, originalHeight) {
+    currentImageData = {
+        filename: filename,
+        name: name,
+        originalWidth: originalWidth,
+        originalHeight: originalHeight
+    };
+    
+    const modal = document.getElementById('htmlGeneratorModal');
+    const previewImage = document.getElementById('previewImage');
+    const sizeSlider = document.getElementById('sizeSlider');
+    
+    previewImage.src = '/static/media-kit/' + filename;
+    previewImage.alt = name;
+    
+    // Reset slider to 100%
+    sizeSlider.value = 100;
+    updatePreviewAndCode();
+    
+    modal.classList.remove('hidden');
+}
+
+function closeHtmlGenerator() {
+    const modal = document.getElementById('htmlGeneratorModal');
+    modal.classList.add('hidden');
+}
+
+function updatePreviewAndCode() {
+    const sizeSlider = document.getElementById('sizeSlider');
+    const sizeValue = document.getElementById('sizeValue');
+    const previewImage = document.getElementById('previewImage');
+    const htmlCode = document.getElementById('htmlCode');
+    
+    const percentage = parseInt(sizeSlider.value);
+    sizeValue.textContent = percentage + '%';
+    
+    // Calculate new dimensions
+    const newWidth = Math.round((currentImageData.originalWidth * percentage) / 100);
+    const newHeight = Math.round((currentImageData.originalHeight * percentage) / 100);
+    
+    // Update preview
+    previewImage.style.width = newWidth + 'px';
+    previewImage.style.height = newHeight + 'px';
+    
+    // Generate HTML code with affiliate link
+    const affiliateCode = '{{ affiliate_code }}';
+    const htmlContent = `<a href="https://trendingtopics.co.za/?affid=${affiliateCode}" target="_blank">
+    <img src="https://trendingtopics.co.za/static/media-kit/${currentImageData.filename}" 
+         alt="${currentImageData.name}" 
+         width="${newWidth}" 
+         height="${newHeight}" 
+         style="border: 0;">
+</a>`;
+    
+    htmlCode.value = htmlContent;
+}
+
+function copyHtmlCode() {
+    const htmlCode = document.getElementById('htmlCode');
+    htmlCode.select();
+    htmlCode.setSelectionRange(0, 99999); // For mobile devices
+    
+    try {
+        document.execCommand('copy');
+        // Show success message
+        const button = event.target;
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-check mr-2"></i> Copied!';
+        button.classList.remove('bg-green-600', 'hover:bg-green-700');
+        button.classList.add('bg-green-800');
+        
+        setTimeout(() => {
+            button.innerHTML = originalText;
+            button.classList.remove('bg-green-800');
+            button.classList.add('bg-green-600', 'hover:bg-green-700');
+        }, 2000);
+    } catch (err) {
+        console.error('Failed to copy text: ', err);
+    }
+}
+
+// Event listener for slider changes
+document.addEventListener('DOMContentLoaded', function() {
+    const sizeSlider = document.getElementById('sizeSlider');
+    if (sizeSlider) {
+        sizeSlider.addEventListener('input', updatePreviewAndCode);
+    }
+});
+</script>
+
+{% endblock %}

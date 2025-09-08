@@ -1,0 +1,7 @@
+*__pycache__*
+data/test.json
+data/*.jsonl
+*.sqlite3
+saasbase/settings.py
+*.log
+node_modules
